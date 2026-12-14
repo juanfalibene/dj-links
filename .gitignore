@@ -1,0 +1,45 @@
+# Ignore WordPress core files
+/wp-admin/
+/wp-includes/
+/index.php
+/license.txt
+/readme.html
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+
+# Ignore WordPress configuration (keep credentials safe)
+/wp-config.php
+
+# Ignore uploads directory (contains user media, can be huge)
+/wp-content/uploads/
+/wp-content/upgrade/
+
+# Ignore default plugins and other themes
+/wp-content/plugins/*
+!/wp-content/plugins/.gitkeep
+!/wp-content/plugins/dj-shows-manager/
+/wp-content/themes/*
+# Allow our custom theme
+!/wp-content/themes/dj-links-theme/
+
+# Ignore IDE settings and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+wp-content/db.php
+node_modules/
+test-results/
+package-lock.json

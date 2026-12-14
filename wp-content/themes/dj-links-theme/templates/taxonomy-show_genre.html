@@ -1,0 +1,58 @@
+<!-- wp:group {"tagName":"div", "layout":{"type":"constrained"}}  -->
+<div class="wp-block-group">
+    <!-- wp:template-part {"slug":"header-sass"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName": "main", "className":"djsm-archive-main", "layout": {"type":"constrained"} } -->
+<main id="main-content" tabindex="-1" class="djsm-archive-main wp-block-group">
+    <!-- wp:template-part {"slug":"author-profile-header","tagName":"section"} /-->
+    <!-- wp:shortcode -->[djsm_archive_title]<!-- /wp:shortcode -->
+
+    <!-- wp:query {"query":{"perPage":12,"postType":"show","inherit":true},"namespace":"djsm-category-archive"} -->
+    <div class="wp-block-query djsm-category-archive">
+
+        <!-- wp:post-template {"layout":{"type":"grid","columnCount":3},"className":"djsm-shows-grid"} -->
+
+        <!-- wp:group {"tagName":"article","className":"djsm-show-card","backgroundColor":"base"} -->
+        <article class="wp-block-group djsm-show-card has-base-background-color has-background">
+
+            <!-- wp:post-featured-image {"isLink":true,"className":"djsm-card-cover"} /-->
+
+            <!-- wp:group {"className":"djsm-card-content"} -->
+            <div class="wp-block-group djsm-card-content">
+                <!-- wp:post-terms {"term":"show_category","className":"djsm-card-badge"} /-->
+                <!-- wp:post-title {"isLink":true,"tagName":"h2", "className":"djsm-card-title"} /-->
+                <!-- wp:dj-links/show-meta /-->
+                <!-- wp:post-terms {"term" : "show_genre", "className":"djsm-genre-pills"} /-->
+            </div>
+            <!-- /wp:group -->
+
+        </article>
+        <!-- /wp:group -->
+
+        <!-- /wp:post-template -->
+
+        <!-- wp:query-no-results -->
+        <!-- wp:paragraph -->
+        <p>No shows found for this genre.</p>
+        <!-- /wp:paragraph -->
+        <!-- /wp:query-no-results -->
+
+    </div>
+    <!-- /wp:query -->
+
+    <!-- wp:shortcode -->[djsm_archive_explore_links]<!-- /wp:shortcode -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"div", "layout":{"type":"constrained"}}  -->
+<div class="wp-block-group">
+    <!-- wp:template-part {"slug":"footer-sass"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"div", "layout":{"type":"constrained"}}  -->
+<div class="wp-block-group">
+    <!-- wp:template-part {"slug":"footer"} /-->
+</div>
+<!-- /wp:group -->

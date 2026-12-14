@@ -1,0 +1,54 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/juanfalibene/dj-links",
+        "ref": "main",
+        "path": "wp-content/plugins/dj-shows-manager"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/juanfalibene/dj-links",
+        "ref": "main",
+        "path": "wp-content/themes/dj-links-theme"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "DJ Links Demo",
+        "blogdescription": "The ultimate bio link for DJs by DJs"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n\nglobal $wp_rewrite;\n$wp_rewrite->set_permalink_structure( '/%postname%/' );\nupdate_option( 'permalink_structure', '/%postname%/' );\n\n$pages = array(\n    array(\n        'slug'     => 'explore',\n        'title'    => 'Explore',\n        'template' => 'page-explore',\n        'content'  => '<!-- wp:shortcode -->[dj_shows_search]<!-- /wp:shortcode -->',\n    ),\n    array(\n        'slug'     => 'sign-up',\n        'title'    => 'Sign Up',\n        'template' => 'signup',\n        'content'  => '<!-- wp:shortcode -->[dj_signup_form]<!-- /wp:shortcode -->',\n    ),\n);\n\nforeach ( $pages as $p ) {\n    if ( ! get_page_by_path( $p['slug'] ) ) {\n        $pid = wp_insert_post( array(\n            'post_type'    => 'page',\n            'post_status'  => 'publish',\n            'post_title'   => $p['title'],\n            'post_name'    => $p['slug'],\n            'post_content' => $p['content'],\n        ) );\n        if ( $pid && ! is_wp_error( $pid ) ) {\n            update_post_meta( $pid, '_wp_page_template', $p['template'] );\n        }\n    }\n}\n\nif ( function_exists( 'djsm_seed_demo_data' ) ) {\n    djsm_seed_demo_data();\n}\n\nflush_rewrite_rules();\n"
+    }
+  ]
+}
+
